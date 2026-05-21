@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if object %}Editar tour{% else %}Crear tour{% endif %} | Adventurero{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/detail.css' %}" />{% endblock %}
+
+{% block content %}
+<main class="container simple-page">
+    <h1>{% if object %}Editar tour{% else %}Crear tour{% endif %}</h1>
+    <form class="admin-tour-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-solid" type="submit">Guardar</button>
+        <a class="btn btn-outline" href="{% url 'tours' %}">Cancelar</a>
+    </form>
+</main>
+{% endblock %}

@@ -1,0 +1,182 @@
+.messages {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.message {
+    background: #fff;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    color: var(--text-color-dark);
+    padding: 12px 16px;
+}
+
+.message.error {
+    border-left-color: #d64545;
+}
+
+.message.success {
+    border-left-color: #2f9e44;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.logout-form button,
+.link-button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.container-sign .logout-form .sign-up {
+    background: var(--primary-color);
+    color: #fff;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 24px;
+}
+
+.link-button {
+    background: transparent;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.auth-form form p,
+.admin-tour-form p,
+.panel-form p,
+.panel-comments form p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.auth-form input,
+.admin-tour-form input,
+.admin-tour-form textarea,
+.admin-tour-form select,
+.panel-form input,
+.panel-comments textarea {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    padding: 11px 12px;
+    width: 100%;
+}
+
+.auth-form .helptext,
+.auth-form ul {
+    color: #777;
+    font-size: 12px;
+}
+
+.auth-form label {
+    color: var(--text-color-dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.container-tours-home {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 30px;
+}
+
+.card-tour-home {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card-tour-home img {
+    height: 210px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.card-tour-home div {
+    padding: 18px;
+}
+
+.card-tour-home span {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.card-tour-home a,
+.crud-link {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.simple-page {
+    padding: 40px 20px 70px;
+}
+
+.simple-page h1 {
+    font-family: var(--title-font);
+    font-size: 42px;
+    margin-bottom: 24px;
+}
+
+.admin-tour-form {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    max-width: 760px;
+    padding: 26px;
+}
+
+.reservation-list {
+    display: grid;
+    gap: 18px;
+}
+
+.reservation-card {
+    align-items: center;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 18px;
+    padding: 16px;
+}
+
+.reservation-card img {
+    border-radius: 6px;
+    height: 110px;
+    object-fit: cover;
+    width: 160px;
+}
+
+.container-filter a {
+    color: var(--text-color-dark);
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .container-tours-home {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .reservation-card img {
+        height: 200px;
+        width: 100%;
+    }
+}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio | Adventurero{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/home.css' %}" />{% endblock %}
+
+{% block content %}
+<section class="container hero-banner">
+    <div class="content">
+        <span>Explora con nosotros</span>
+        <h1>Descubre tu siguiente aventura con nosotros</h1>
+        <p>
+            Embarcate en un viaje inolvidable con nuestro paquete turistico global,
+            una mezcla de aventura, descanso e inmersion cultural en destinos iconicos.
+        </p>
+        <div class="buttons-hero-banner">
+            <a href="{% url 'tours' %}" class="btn btn-banner-primary">Reserva ahora</a>
+            <a href="{% url 'about' %}" class="btn btn-banner-secondary">Saber mas</a>
+        </div>
+    </div>
+
+    <div class="container-images-banner">
+        <div class="container-main-image">
+            <img src="{% static 'img/home/banner-hero-main.avif' %}" alt="Imagen Principal" class="main-image" />
+        </div>
+        <img src="{% static 'img/home/banner-hero-1.avif' %}" alt="Imagen Secundaria" />
+        <img src="{% static 'img/home/banner-hero-2.avif' %}" alt="Imagen Secundaria" />
+        <img src="{% static 'img/home/banner-hero-3.avif' %}" alt="Imagen Secundaria" />
+        <img src="{% static 'img/home/banner-hero-4.avif' %}" alt="Imagen Secundaria" />
+    </div>
+</section>
+
+<section class="container section-about">
+    <div class="container-img">
+        <img src="{% static 'img/home/avi.jpg' %}" alt="Imagen Nosotros" />
+    </div>
+    <div class="content-about">
+        <span>Sobre Nosotros</span>
+        <h2 class="title">La historia detras de nuestros viajes</h2>
+        <p>
+            Bienvenido a Adventurero, tu agencia de viajes de confianza. Nuestro
+            equipo se encarga de que cada ruta sea segura, placentera y memorable.
+        </p>
+        <ul>
+            <li><div class="container-icon"><i class="fas fa-compass"></i></div>Gran experiencia en viajes</li>
+            <li><div class="container-icon"><i class="fas fa-map"></i></div>Ofertas y precios competitivos</li>
+        </ul>
+        <a href="{% url 'about' %}">Leer mas</a>
+    </div>
+</section>
+
+<section class="container section-top-destination">
+    <h2 class="title">Destinos mas populares</h2>
+    <p>
+        Explora destinos seleccionados cuidadosamente, donde aventuras inolvidables
+        y experiencias impresionantes te esperan.
+    </p>
+    <div class="container-destination">
+        <div class="card-destination img-background-1">
+            <div class="content-card">
+                <span class="location"><i class="fa-solid fa-location-dot"></i> India</span>
+                <h3>Taj Mahal</h3>
+                <div class="footer-card-destination"><span class="price">Precio: $372</span><span class="capacity-persons">Personas: 2 <i class="fa-solid fa-user-group"></i></span></div>
+            </div>
+        </div>
+        <div class="card-destination img-background-2">
+            <div class="content-card">
+                <span class="location"><i class="fa-solid fa-location-dot"></i> Suiza</span>
+                <h3>Zurich</h3>
+                <div class="footer-card-destination"><span class="price">Precio: $630</span><span class="capacity-persons">Personas: 4 <i class="fa-solid fa-user-group"></i></span></div>
+            </div>
+        </div>
+        <div class="card-destination img-background-3">
+            <div class="content-card">
+                <span class="location"><i class="fa-solid fa-location-dot"></i> Indonesia</span>
+                <h3>Bali</h3>
+                <div class="footer-card-destination"><span class="price">Precio: $580</span><span class="capacity-persons">Personas: 3 <i class="fa-solid fa-user-group"></i></span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container section-tours">
+    <h2 class="title">Experiencias unicas en paquetes turisticos globales</h2>
+    <p>Estos tours se cargan desde la base de datos y conservan la tarjeta visual original.</p>
+    <div class="container-tours-home">
+        {% for tour in tours %}
+            <article class="card-tour-home">
+                <img src="{{ tour.imagen.url }}" alt="{{ tour.nombre }}" />
+                <div>
+                    <span>{{ tour.ubicacion }}</span>
+                    <h3>{{ tour.nombre }}</h3>
+                    <p>{{ tour.descripcion|truncatewords:16 }}</p>
+                    <a href="{{ tour.get_absolute_url }}">Ver detalles</a>
+                </div>
+            </article>
+        {% empty %}
+            <p>Aun no hay tours cargados. Ejecuta el comando de datos iniciales.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

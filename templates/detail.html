@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ tour.nombre }} | Adventurero{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/detail.css' %}" />{% endblock %}
+
+{% block content %}
+<main class="container detail-layout">
+    <section class="detail-hero">
+        <img src="{{ tour.imagen.url }}" alt="{{ tour.nombre }}" />
+        <div class="detail-summary">
+            <span><i class="fa-solid fa-location-dot"></i> {{ tour.ubicacion }}</span>
+            <h1>{{ tour.nombre }}</h1>
+            <p>{{ tour.descripcion }}</p>
+            <div class="detail-meta">
+                <strong>${{ tour.precio|floatformat:0 }}</strong>
+                <span>{{ tour.duracion_dias }} dias</span>
+                <span>{{ tour.cupos }} personas</span>
+                <span>{{ tour.get_categoria_display }}</span>
+            </div>
+            {% if user.is_staff %}
+                <div class="admin-actions">
+                    <a class="btn btn-outline" href="{% url 'tour_update' tour.pk %}">Editar</a>
+                    <a class="btn btn-solid" href="{% url 'tour_delete' tour.pk %}">Eliminar</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="detail-grid">
+        <form id="reservar" class="panel-form" method="post" action="{% url 'tour_reserve' tour.pk %}">
+            {% csrf_token %}
+            <h2>Reserva tu viaje</h2>
+            {{ reserva_form.as_p }}
+            <button class="btn btn-solid" type="submit">Confirmar reserva</button>
+        </form>
+
+        <div class="panel-comments">
+            <h2>Comentarios</h2>
+            <form method="post" action="{% url 'tour_comment' tour.pk %}">
+                {% csrf_token %}
+                {{ comentario_form.as_p }}
+                <button class="btn btn-outline" type="submit">Publicar</button>
+            </form>
+            {% for comentario in tour.comentarios.all %}
+                <article class="comment">
+                    <strong>{{ comentario.usuario.username }}</strong>
+                    <p>{{ comentario.contenido }}</p>
+                    <small>{{ comentario.fecha|date:"d/m/Y H:i" }}</small>
+                </article>
+            {% empty %}
+                <p>Aun no hay comentarios para este tour.</p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}

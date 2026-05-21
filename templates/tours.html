@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tours | Adventurero{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/tours.css' %}" />{% endblock %}
+
+{% block content %}
+<section class="background-hero-banner">
+    <div class="container container-hero-banner">
+        <div class="column-1">
+            <h1>Elige tu paquete de viaje favorito</h1>
+            <p>
+                Explora nuestras ofertas de destinos con una lista conectada a la base de datos.
+            </p>
+        </div>
+
+        <div class="column-2 container-form">
+            <form method="get" class="form">
+                <h3 class="title"><span class="icon">◆</span> Buscar Paquetes</h3>
+                <div class="form-group">
+                    <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Destino o tour" />
+                </div>
+                <div class="form-group">
+                    <select name="categoria">
+                        <option value="">Categoria</option>
+                        {% for value, label in categorias %}
+                            <option value="{{ value }}" {% if request.GET.categoria == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn-search">Buscar Ahora</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <section class="main-tours">
+        <div class="container-filters">
+            <div class="container-filter">
+                <h3><span class="icon">◆</span> Tipo de Tour</h3>
+                {% for value, label in categorias %}
+                    <div class="filter-checkbox-group">
+                        <a href="?categoria={{ value }}">{{ label }}</a>
+                    </div>
+                {% endfor %}
+                <div class="decoration"></div>
+            </div>
+            {% if user.is_staff %}
+                <a href="{% url 'tour_create' %}" class="btn btn-solid crud-link">Crear tour</a>
+            {% endif %}
+        </div>
+
+        <div class="container-tours">
+            {% for tour in tours %}
+                <article class="card-tour">
+                    <div class="container-img">
+                        <img src="{{ tour.imagen.url }}" alt="{{ tour.nombre }}" />
+                        <div class="container-icon"><i class="fa-regular fa-heart"></i></div>
+                    </div>
+
+                    <div class="content-card-tour">
+                        <div class="container-location-price">
+                            <span class="location"><i class="fa-solid fa-map-marker-alt"></i> {{ tour.ubicacion }}</span>
+                            <span class="price">${{ tour.precio|floatformat:0 }}</span>
+                        </div>
+                        <div class="container-title">
+                            <h3>{{ tour.nombre }}</h3>
+                            <span class="type">{{ tour.get_categoria_display }}</span>
+                        </div>
+                        <div class="details">
+                            <span><i class="fa-regular fa-clock"></i> {{ tour.duracion_dias }} dias</span>
+                            <span><i class="fa-solid fa-user-group"></i> {{ tour.cupos }} personas</span>
+                        </div>
+                        <p class="description">{{ tour.descripcion|truncatewords:18 }}</p>
+                        <div class="reviews">
+                            <span class="stars"><i class="fa-solid fa-star"></i> {{ tour.calificacion }}</span>
+                            <span>{{ tour.comentarios.count }} comentarios</span>
+                        </div>
+                        <div class="footer-card-tour">
+                            <a class="btn btn-outline" href="{{ tour.get_absolute_url }}">Detalles</a>
+                            <a href="{{ tour.get_absolute_url }}#reservar" class="btn btn-solid">Reservar</a>
+                        </div>
+                    </div>
+                </article>
+            {% empty %}
+                <p>No encontramos tours con esos filtros.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% if is_paginated %}
+        <div class="container-pagination">
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+            <a class="active" href="#">{{ page_obj.number }}</a>
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

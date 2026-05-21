@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adventurero | Registrarse</title>
+    <link rel="icon" href="{% static 'img/logo_adventurero.png' %}" />
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/register.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" />
+</head>
+<body>
+    <section class="container container-login">
+        <div class="column">
+            <div class="container-content-login">
+                <a href="{% url 'home' %}" class="container-logo">
+                    <img src="{% static 'img/logo_adventurero.png' %}" alt="Logo" />
+                    <span class="logo-text">Adventurero</span>
+                </a>
+
+                <div class="container-form auth-form">
+                    <h1>Crea una cuenta</h1>
+                    <p>Ingresa tus datos para registrarte en Adventurero</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" id="btn-register">Registrarse</button>
+                    </form>
+                    <p class="link">¿Ya tienes una cuenta? <a href="{% url 'login' %}">Iniciar sesion</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="column column-img">
+            <div class="container-img">
+                <img src="{% static 'img/sitios/cascada.avif' %}" alt="Imagen Registro" />
+            </div>
+        </div>
+    </section>
+</body>
+</html>

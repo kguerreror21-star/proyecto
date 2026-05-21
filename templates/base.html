@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Adventurero{% endblock %}</title>
+    <link rel="icon" href="{% static 'img/logo_adventurero.png' %}" />
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/header.css' %}" />
+    {% block page_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" />
+</head>
+<body>
+    <header class="header container">
+        <a href="{% url 'home' %}" class="container-logo">
+            <img src="{% static 'img/logo_adventurero.png' %}" alt="Logo Adventurero" />
+            <span class="logo-text">Adventurero</span>
+        </a>
+
+        <nav class="nav-links">
+            <ul>
+                <li><a class="{% if request.resolver_match.url_name == 'tours' %}active{% endif %}" href="{% url 'tours' %}">Tours</a></li>
+                <li><a href="{% url 'tours' %}">Destinos</a></li>
+                <li><a class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">Acerca de</a></li>
+                <li><a class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <ul class="container-sign">
+            {% if user.is_authenticated %}
+                <li class="sign-item"><a class="sign-in" href="{% url 'reservas' %}">Mis reservas</a></li>
+                <li class="sign-item">
+                    <form action="{% url 'logout' %}" method="post" class="logout-form">
+                        {% csrf_token %}
+                        <button class="sign-up" type="submit">Salir</button>
+                    </form>
+                </li>
+            {% else %}
+                <li class="sign-item"><a class="sign-in" href="{% url 'login' %}">Entrar</a></li>
+                <li class="sign-item"><a class="sign-up" href="{% url 'register' %}">Registrarse</a></li>
+            {% endif %}
+        </ul>
+
+        <button class="btn-bars" type="button" aria-label="Abrir menu">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+
+        <nav class="menu-responsive">
+            <a href="{% url 'home' %}" class="container-logo-responsive">
+                <img src="{% static 'img/logo_adventurero.png' %}" alt="Logo Adventurero" />
+                <span class="logo-text">Adventurero</span>
+            </a>
+            <ul>
+                <li><a href="{% url 'tours' %}">Tours</a></li>
+                <li><a href="{% url 'tours' %}">Destinos</a></li>
+                <li><a href="{% url 'about' %}">Acerca de</a></li>
+                <li><a href="{% url 'contact' %}">Contacto</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'reservas' %}">Mis reservas</a></li>
+                    <li>
+                        <form action="{% url 'logout' %}" method="post" class="logout-form">
+                            {% csrf_token %}
+                            <button class="link-button" type="submit">Salir</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a class="sign-in" href="{% url 'login' %}">Entrar</a></li>
+                    <li><a class="sign-up" href="{% url 'register' %}">Registrarse</a></li>
+                {% endif %}
+            </ul>
+            <button class="btn-close" type="button" aria-label="Cerrar menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="container messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <div class="container footer-content">
+            <div class="columns-footer">
+                <div class="column">
+                    <a href="{% url 'home' %}" class="container-logo">
+                        <img src="{% static 'img/logo_adventurero.png' %}" alt="Logo Adventurero" />
+                        <span class="logo-text">Adventurero</span>
+                    </a>
+                    <p>
+                        Agencia de viajes dedicada a crear experiencias memorables,
+                        seguras y llenas de cultura para viajeros curiosos.
+                    </p>
+                    <div class="container-social-links">
+                        <span>Siguenos:</span>
+                        <div class="links">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column">
+                    <span>Sobre Nosotros</span>
+                    <ul>
+                        <li><a href="{% url 'about' %}">Nuestra historia</a></li>
+                        <li><a href="{% url 'tours' %}">Tours disponibles</a></li>
+                        <li><a href="{% url 'contact' %}">Trabaja con nosotros</a></li>
+                        <li><a href="{% url 'contact' %}">Terminos y condiciones</a></li>
+                        <li><a href="{% url 'contact' %}">Preguntas frecuentes</a></li>
+                    </ul>
+                </div>
+
+                <div class="column">
+                    <span>Contacto</span>
+                    <ul>
+                        <li><a href="tel:+123456789">+1234-56789</a></li>
+                        <li><a href="mailto:adventurero@gmail.com">adventurero@gmail.com</a></li>
+                        <li><a href="{% url 'contact' %}">Calle 12 #45-67, Colombia</a></li>
+                        <li><a href="{% url 'contact' %}">Soporte al cliente</a></li>
+                    </ul>
+                </div>
+
+                <div class="column">
+                    <span>Paga de forma segura con nosotros</span>
+                    <p>
+                        El pago es protegido y gestionado con canales seguros
+                        para que reserves con tranquilidad.
+                    </p>
+                    <div class="container-payment-methods">
+                        <img src="{% static 'img/payment-methods.png' %}" alt="Metodos de pago" />
+                    </div>
+                </div>
+            </div>
+
+            <p class="copyright">
+                &copy; 2026 Adventurero | Desarrollado por Ruben Bladez
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/global.js' %}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

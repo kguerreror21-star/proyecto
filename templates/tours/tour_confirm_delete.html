@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar tour | Adventurero{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/detail.css' %}" />{% endblock %}
+
+{% block content %}
+<main class="container simple-page">
+    <h1>Eliminar tour</h1>
+    <p>¿Seguro que deseas eliminar "{{ object.nombre }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-solid" type="submit">Si, eliminar</button>
+        <a class="btn btn-outline" href="{{ object.get_absolute_url }}">Cancelar</a>
+    </form>
+</main>
+{% endblock %}

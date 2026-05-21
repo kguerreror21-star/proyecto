@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nosotros | Adventurero{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/about.css' %}" />{% endblock %}
+
+{% block content %}
+<section class="container hero-banner">
+    <h1>Sobre Nosotros</h1>
+    <div class="content-banner">
+        <div class="container-images-banner">
+            <div class="container-main-image">
+                <img src="{% static 'img/home/banner-hero-main.avif' %}" alt="Imagen Principal" class="main-image" />
+            </div>
+            <img src="{% static 'img/home/banner-hero-1.avif' %}" alt="Imagen Secundaria" />
+            <img src="{% static 'img/home/banner-hero-2.avif' %}" alt="Imagen Secundaria" />
+            <img src="{% static 'img/home/banner-hero-3.avif' %}" alt="Imagen Secundaria" />
+        </div>
+
+        <div class="content-about">
+            <h2>Tu puerta de entrada a viajes inolvidables y experiencias sin complicaciones</h2>
+            <p>
+                Descubre el mundo con Adventurero, tu guia para vivir viajes
+                memorables, rutas bien organizadas y experiencias unicas.
+            </p>
+            <ul>
+                <li><div class="container-icon"><i class="fa-solid fa-mountain-sun"></i></div>Experiencias de viaje excepcionales</li>
+                <li><div class="container-icon"><i class="fa-solid fa-tags"></i></div>Ofertas competitivas y accesibles</li>
+                <li><div class="container-icon"><i class="fas fa-map"></i></div>Libertad para explorar con confianza</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container info-about">
+    <div class="content-info-about">
+        <h3>Sobre Nosotros</h3>
+        <p>
+            Adventurero es una plataforma dinamica de viajes disenada para
+            viajeros que buscan experiencias claras, seguras y emocionantes
+            en America, Europa y Asia.
+        </p>
+    </div>
+    <div class="content-info-about">
+        <h3>Mision</h3>
+        <p>
+            Hacer el mundo mas accesible mediante planes completos,
+            personalizados y faciles de reservar.
+        </p>
+    </div>
+    <div class="content-info-about">
+        <h3>Vision</h3>
+        <p>
+            Convertirnos en una agencia de referencia para viajeros que quieren
+            descubrir culturas, paisajes e historias con acompanamiento experto.
+        </p>
+    </div>
+</section>
+
+<main class="container container-team-founder">
+    <h2 class="title">Nuestro equipo</h2>
+    <div class="container-cards-team">
+        <div class="card-team">
+            <div class="container-img"><img src="{% static 'img/Hector.jpg' %}" alt="Fundador 1" /></div>
+            <div class="content-card"><h3>Hector Lavoe</h3><p>Fundador y CEO</p></div>
+        </div>
+        <div class="card-team">
+            <div class="container-img"><img src="{% static 'img/Dario.jpg' %}" alt="Fundador 2" /></div>
+            <div class="content-card"><h3>Dario Gomez</h3><p>Director de experiencias</p></div>
+        </div>
+        <div class="card-team">
+            <div class="container-img"><img src="{% static 'img/Diome.jpg' %}" alt="Fundador 3" /></div>
+            <div class="content-card"><h3>Diomedes Diaz</h3><p>Coordinador de rutas</p></div>
+        </div>
+    </div>
+</main>
+{% endblock %}

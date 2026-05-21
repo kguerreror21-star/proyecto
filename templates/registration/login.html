@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adventurero | Iniciar sesion</title>
+    <link rel="icon" href="{% static 'img/logo_adventurero.png' %}" />
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/login.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" />
+</head>
+<body>
+    <section class="container container-login">
+        <div class="column">
+            <div class="container-content-login">
+                <a href="{% url 'home' %}" class="container-logo">
+                    <img src="{% static 'img/logo_adventurero.png' %}" alt="Logo" />
+                    <span class="logo-text">Adventurero</span>
+                </a>
+
+                <div class="container-form auth-form">
+                    <h1>¡Hola!</h1>
+                    <p>Bienvenido(a) a Agencia de viajes Adventurero</p>
+                    {% if form.errors %}
+                        <div class="message error">Usuario o contrasena incorrectos.</div>
+                    {% endif %}
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" id="btn-login">Iniciar sesion</button>
+                    </form>
+                    <p class="link">¿No tienes una cuenta? <a href="{% url 'register' %}">Registrate</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="column column-img">
+            <div class="container-img">
+                <img src="{% static 'img/home/login.avif' %}" alt="Imagen Login" />
+            </div>
+        </div>
+    </section>
+</body>
+</html>
